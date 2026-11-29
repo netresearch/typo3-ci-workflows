@@ -61,9 +61,9 @@ expect 'another delimiter with a modifier passes' 0 '1 phplint configuration(s) 
 
 # Finder's isRegex() decides what counts as a regular expression: bracket
 # pairs are delimiters, "*" is not, and "e" is no modifier it accepts.
-# The modifier list differs between Finder releases (6.4 lacks "n"; 7.4.25
-# and 8.1.13 added "S", "X", "J" and "r"), so the case uses "e", which PHP
-# removed in 7.0 and no Finder release the constraint allows accepts.
+# The modifier list differs between Finder releases (7.4.25 and 8.1.13
+# added "S", "X", "J" and "r"), so the case uses "e", which PHP removed in
+# 7.0 and no Finder release the constraint allows accepts.
 sed "s|'#^vendor/#'|'{^vendor/}'|" "${TEMPLATE}" > "${TMP}/braces.yml"
 expect 'a bracket-pair delimiter passes' 0 '1 phplint configuration(s) pass' "${TMP}/braces.yml"
 
