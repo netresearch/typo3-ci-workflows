@@ -376,6 +376,13 @@ jobs:
           INFECTION_JSON: ${{ runner.temp }}/infection-report.json
         run: |
           if [ ! -s "$INFECTION_JSON" ]; then
+            # --logger-json arrived in Infection 0.35.11 (PHP 8.3+); composer.json
+            # still allows older releases for consumers that test PHP 8.2.
+            help=$("$(composer config --no-plugins bin-dir)/infection" run --help 2>/dev/null || true)
+            if ! grep -q -- '--logger-json' <<<"$help"; then
+              echo "::error title=Infection too old::The installed Infection has no --logger-json option, which arrived in 0.35.11 and needs PHP 8.3 or later, so the job cannot check the score. Run the mutation job on PHP 8.3 or later."
+              exit 1
+            fi
             echo "::error title=Infection ran no mutant::Infection stopped before it ran any mutant and wrote no report, so no score was measured. The output of the step above says why."
             exit 1
           fi

@@ -1255,7 +1255,7 @@ jobs:
 | `mutation-min-covered-msi` | number | `60` | Minimum Covered MSI |
 | `mutation-timeout-minutes` | number | `30` | Job timeout of the mutation job |
 
-A score below `mutation-min-msi` or `mutation-min-covered-msi` is reported and does not fail the job. A score that was not measured fails it: a run in which Infection stops before it runs any mutant (annotation "Infection ran no mutant"), and a run in which a mutant counts as killed although its test run executed no tests (annotation "Mutants killed without tests"). The job reads Infection's JSON report, which it requests with `--logger-json`; that option needs Infection 0.35.11 or later.
+A score below `mutation-min-msi` or `mutation-min-covered-msi` is reported and does not fail the job. A score that was not measured fails it: a run in which Infection stops before it runs any mutant (annotation "Infection ran no mutant"), and a run in which a mutant counts as killed although its test run executed no tests (annotation "Mutants killed without tests"). The job reads Infection's JSON report, which it requests with `--logger-json`. That option arrived in Infection 0.35.11, which needs PHP 8.3 or later; on an older Infection the job fails with the annotation "Infection too old". The default `php-version` of 8.5 installs a current release.
 
 ---
 
@@ -1415,7 +1415,7 @@ The exit code is 0 when every file carries the profile, 1 when a flag is missing
 
 ## Infection
 
-`config/infection/infection.json.dist` is the template for mutation testing. Copy it to `infection.json.dist` in the extension root, then adjust the vendor directory in `$schema` if `composer.json` sets another `vendor-dir` than `.Build/vendor`, and the source directories. It runs the `unit` testsuite of `Build/phpunit.xml`, the copy of the PHPUnit template above. It validates against the schema of Infection 0.35.11, the lowest version `composer.json` allows, and of the current release.
+`config/infection/infection.json.dist` is the template for mutation testing. Copy it to `infection.json.dist` in the extension root, then adjust the vendor directory in `$schema` if `composer.json` sets another `vendor-dir` than `.Build/vendor`, and the source directories. It runs the `unit` testsuite of `Build/phpunit.xml`, the copy of the PHPUnit template above. It validates against the schema of Infection 0.29.0, the lowest version `composer.json` allows, and of the current release.
 
 Keep one Infection configuration. Infection reads `infection.json5`, `infection.json`, `infection.json5.dist` and `infection.json.dist`, in this order, and uses the first it finds; `runTests.sh -s mutation` follows the same order and names the files it ignores. The template sets no `threads`: `extended-testing.yml` and `runTests.sh` pass `--threads=max`, so Infection uses every CPU of the machine it runs on.
 
