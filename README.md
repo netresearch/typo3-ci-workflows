@@ -1255,6 +1255,8 @@ jobs:
 | `mutation-min-covered-msi` | number | `60` | Minimum Covered MSI |
 | `mutation-timeout-minutes` | number | `30` | Job timeout of the mutation job |
 
+A score below `mutation-min-msi` or `mutation-min-covered-msi` is reported and does not fail the job. A score that was not measured fails it: a run in which Infection stops before it runs any mutant (annotation "Infection ran no mutant"), and a run in which a mutant counts as killed although its test run executed no tests (annotation "Mutants killed without tests").
+
 ---
 
 ## Two-Entrypoint Architecture
