@@ -60,15 +60,18 @@ sed "s|'#^vendor/#'|'~^vendor/~i'|" "${TEMPLATE}" > "${TMP}/tilde.yml"
 expect 'another delimiter with a modifier passes' 0 '1 phplint configuration(s) pass' "${TMP}/tilde.yml"
 
 # Finder's isRegex() decides what counts as a regular expression: bracket
-# pairs are delimiters, "*" is not, and "X" is no modifier it accepts.
+# pairs are delimiters, "*" is not, and "e" is no modifier it accepts.
+# The modifier list differs between Finder releases (7.4.25 and 8.1.13
+# added "S", "X", "J" and "r"), so the case uses "e", which PHP removed in
+# 7.0 and no Finder release the constraint allows accepts.
 sed "s|'#^vendor/#'|'{^vendor/}'|" "${TEMPLATE}" > "${TMP}/braces.yml"
 expect 'a bracket-pair delimiter passes' 0 '1 phplint configuration(s) pass' "${TMP}/braces.yml"
 
 sed "s|'#^vendor/#'|'*^vendor/*'|" "${TEMPLATE}" > "${TMP}/star.yml"
 expect 'a delimiter Finder does not accept fails' 1 'exclude "*^vendor/*" is not an anchored' "${TMP}/star.yml"
 
-sed "s|'#^vendor/#'|'#^vendor/#X'|" "${TEMPLATE}" > "${TMP}/modifier.yml"
-expect 'a modifier Finder does not accept fails' 1 'exclude "#^vendor/#X" is not an anchored' "${TMP}/modifier.yml"
+sed "s|'#^vendor/#'|'#^vendor/#e'|" "${TEMPLATE}" > "${TMP}/modifier.yml"
+expect 'a modifier Finder does not accept fails' 1 'exclude "#^vendor/#e" is not an anchored' "${TMP}/modifier.yml"
 
 printf 'path: ./\nexclude: vendor\n' > "${TMP}/scalar.yml"
 expect 'a single-string exclude is checked too' 1 'exclude "vendor" is not an anchored' "${TMP}/scalar.yml"
