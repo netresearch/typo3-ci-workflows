@@ -44,7 +44,7 @@ on:
         type: number
         default: 60
       mutation-timeout-minutes:
-        description: 'Job timeout of the mutation job in minutes. The Infection step is continue-on-error, but a job that hits its timeout is cancelled and fails the caller''s aggregate check.'
+        description: 'Job timeout of the mutation job in minutes. A score below the thresholds does not fail the job, but a job that hits its timeout is cancelled and fails the caller''s aggregate check.'
         required: false
         type: number
         default: 30
@@ -349,9 +349,55 @@ jobs:
           eval "$COMPOSER_RETRY"
           composer_retry install --no-progress --prefer-dist
 
+      # The JSON report goes to a path of this job, whatever the caller's
+      # Infection configuration logs; the next step reads it.
       - name: Run Mutation Tests
+        id: mutation
         env:
           MIN_MSI: ${{ inputs.mutation-min-msi }}
           MIN_COVERED_MSI: ${{ inputs.mutation-min-covered-msi }}
-        run: composer ci:test:php:mutation -- --min-msi="$MIN_MSI" --min-covered-msi="$MIN_COVERED_MSI"
+          INFECTION_JSON: ${{ runner.temp }}/infection-report.json
+        run: composer ci:test:php:mutation -- --min-msi="$MIN_MSI" --min-covered-msi="$MIN_COVERED_MSI" --logger-json="$INFECTION_JSON"
         continue-on-error: true
+
+      # continue-on-error above lets a score below the thresholds report without
+      # failing the job. It must not let a score pass that was never measured
+      # (netresearch/t3x-nr-repurpose#248, netresearch/t3x-nr-vault#611):
+      # - Infection stops before the first mutant when its initial test run
+      #   fails, and then writes no report.
+      # - A mutant whose PHPUnit run executes no tests, for example on a
+      #   PHPUnit baseline that Infection's copy of the configuration cannot
+      #   find, fails that run and counts as killed. Every mutant then counts
+      #   as killed and the score reads 100 %.
+      - name: Check that Infection measured the score
+        if: ${{ !cancelled() && steps.mutation.outcome != 'skipped' }}
+        shell: bash
+        env:
+          INFECTION_JSON: ${{ runner.temp }}/infection-report.json
+        run: |
+          if [ ! -s "$INFECTION_JSON" ]; then
+            # --logger-json arrived in Infection 0.35.11 (PHP 8.3+); composer.json
+            # still allows older releases for consumers that test PHP 8.2.
+            help=$("$(composer config --no-plugins bin-dir)/infection" run --help 2>/dev/null || true)
+            if ! grep -q -- '--logger-json' <<<"$help"; then
+              echo "::error title=Infection too old::The installed Infection has no --logger-json option, so the job cannot check the score. Install Infection 0.35.11 or later (update composer.lock if it pins an older release); that release needs PHP 8.3 or later."
+              exit 1
+            fi
+            echo "::error title=Infection ran no mutant::Infection stopped before it ran any mutant and wrote no report, so no score was measured. The output of the step above says why."
+            exit 1
+          fi
+          counts=$(jq -r '[.stats.totalMutantsCount, .stats.killedCount, (.killed | length), ([.killed[] | select(.processOutput | test("No tests executed"))] | length)] | @tsv' "$INFECTION_JSON")
+          read -r total killed listed empty <<<"$counts"
+          if [ "$total" -eq 0 ]; then
+            echo "::error title=Infection ran no mutant::Infection generated no mutant, so no score was measured. Check the source directories of the Infection configuration."
+            exit 1
+          fi
+          if [ "$listed" -ne "$killed" ]; then
+            echo "::error title=Infection report incomplete::The report counts ${killed} killed mutants but lists ${listed}, so their test runs cannot be checked."
+            exit 1
+          fi
+          if [ "$empty" -gt 0 ]; then
+            echo "::error title=Mutants killed without tests::${empty} of ${killed} killed mutants were counted as killed although their test run executed no tests (\"No tests executed\"), so the score is not measured. Run the unit suite with Infection's copy of the PHPUnit configuration to see why."
+            exit 1
+          fi
+          echo "Infection report: ${killed} killed mutants, each by a test run that executed tests."
