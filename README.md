@@ -1285,7 +1285,9 @@ An extension keeps two small files of its own:
    `assets/Build/Scripts/runTests.stub.sh`. It exists because the runner
    provisions the environment it lives in, so a fresh clone has no
    `.Build/bin/` yet; the stub runs `composer install` in that case and hands
-   over. Keep it at that — anything it grows is drift.
+   over. That install ignores the host's PHP version, because the suites run in
+   containers and `-s composerUpdate` resolves again inside one. Keep it at
+   that — anything it grows is drift.
 2. **`Build/Scripts/runTests.conf`** — optional, and for most extensions
    unnecessary. The runner reads `composer.json` for the vendor and bin
    directories, the extension key, and the PHP version to default to; it looks

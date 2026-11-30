@@ -45,7 +45,10 @@ if [[ ! -x "${RUNNER}" ]]; then
         echo "runTests.sh: composer is not on PATH, cannot bootstrap ${RUNNER}." >&2
         exit 1
     fi
-    composer install --no-interaction --no-progress
+    # The suites run in containers, not on this PHP, and -s composerUpdate re-resolves
+    # there; a host PHP above a dependency's cap must not stop the bootstrap (php+
+    # keeps a config.platform.php pin and a minimum PHP binding).
+    composer install --no-interaction --no-progress --ignore-platform-req=php+
 fi
 
 if [[ ! -x "${RUNNER}" ]]; then
