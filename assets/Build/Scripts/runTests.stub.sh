@@ -46,8 +46,9 @@ if [[ ! -x "${RUNNER}" ]]; then
         exit 1
     fi
     # The suites run in containers, not on this PHP, and -s composerUpdate re-resolves
-    # there; a host PHP outside a dev dependency's range must not stop the bootstrap.
-    composer install --no-interaction --no-progress --ignore-platform-req=php
+    # there; a host PHP above a dependency's cap must not stop the bootstrap (php+
+    # keeps a config.platform.php pin and a minimum PHP binding).
+    composer install --no-interaction --no-progress --ignore-platform-req=php+
 fi
 
 if [[ ! -x "${RUNNER}" ]]; then
