@@ -452,6 +452,7 @@ jobs:
           # stub is our own and is clean at the default severity.
           shellcheck -x --severity=error assets/Build/Scripts/runTests.sh
           shellcheck -x assets/Build/Scripts/runTests.stub.sh
+          shellcheck -x Build/Scripts/check-stub-bootstrap.sh
           shellcheck -x Build/Scripts/check-runner-variables.sh
           shellcheck -x Build/Scripts/check-composer-version-guard.sh
           shellcheck -x Build/Scripts/mirror-ci-images.sh
@@ -523,6 +524,12 @@ jobs:
         # the runner against a bare-repository worktree and a plain clone with
         # a stand-in docker that records the mounts.
         run: bash Build/Scripts/check-runner-git-mount.sh assets/Build/Scripts/runTests.sh
+
+      - name: Check the bootstrap stub installs past a host PHP a dependency caps
+        # The stub ran composer install with the host PHP before it read any
+        # option, so a dev dependency capping PHP below the host's stopped every
+        # run on a fresh clone. Real composer, offline, against path packages.
+        run: bash Build/Scripts/check-stub-bootstrap.sh assets/Build/Scripts/runTests.stub.sh
 
       - name: Check that provisioning's TYPO3 config takes effect
         # additional.php shipped as a file that RETURNS an array, and TYPO3
