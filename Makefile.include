@@ -1,4 +1,4 @@
-# Shared Makefile targets for Netresearch TYPO3 extensions.
+# Shared Makefile targets for Lufox TYPO3 extensions.
 #
 # Include in your extension's Makefile:
 #

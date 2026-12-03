@@ -1,4 +1,4 @@
-# Rector-only PHPStan config for Netresearch TYPO3 extensions.
+# Rector-only PHPStan config for Lufox TYPO3 extensions.
 #
 # Why a separate file: Rector loads the project's PHPStan config through
 # its bundled phpstan.phar — which does not have ergebnis/phpstan-rules

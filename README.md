@@ -1,6 +1,6 @@
 # typo3-ci-workflows
 
-Reusable GitHub Actions workflows for Netresearch TYPO3 extension repositories.
+Reusable GitHub Actions workflows for Lufox TYPO3 extension repositories.
 
 ## Quick Start
 

@@ -1,6 +1,6 @@
 {
     "name": "netresearch/typo3-ci-workflows",
-    "description": "Centralized dev-dependencies, configs, and CI tooling for Netresearch TYPO3 extensions",
+    "description": "Centralized dev-dependencies, configs, and CI tooling for Lufox TYPO3 extensions",
     "type": "library",
     "license": "MIT",
     "bin": [

@@ -1,4 +1,4 @@
-# Shared PHPStan parameters for Netresearch TYPO3 extensions.
+# Shared PHPStan parameters for Lufox TYPO3 extensions.
 #
 # phpstan/extension-installer (included in this package) auto-registers
 # phpstan-strict-rules, phpstan-deprecation-rules, phpstan-phpunit,

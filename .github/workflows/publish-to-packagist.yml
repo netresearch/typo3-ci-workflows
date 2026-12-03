@@ -1,7 +1,7 @@
 name: Verify Packagist publication
 
 # Doesn't trigger the update — Packagist's GitHub integration auto-subscribes
-# to push/tag events for every Netresearch repo and rescans on its own. This
+# to push/tag events for every Lufox repo and rescans on its own. This
 # workflow polls the Packagist P2 API until the new version is visible, so
 # the caller can wait on it in a `needs:` chain before considering the
 # release fully published.

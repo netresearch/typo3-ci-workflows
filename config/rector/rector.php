@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Shared Rector base configuration for Netresearch TYPO3 extensions.
+ * Shared Rector base configuration for Lufox TYPO3 extensions.
  *
  * This config provides common code-quality sets, rule skips, and optional
  * standard TYPO3 extension paths/skips via the $projectRoot parameter.
