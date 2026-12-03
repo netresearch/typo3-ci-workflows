@@ -24,7 +24,7 @@
 # Usage: mirror-ci-images.sh <list-file>
 #
 # Environment:
-#   MIRROR_DEST     destination prefix (default ghcr.io/netresearch/ci-mirror)
+#   MIRROR_DEST     destination prefix (default ghcr.io/lufox-digital/ci-mirror)
 #   MIRROR_SOURCES  space-separated source prefixes, tried in order
 #                   (default "public.ecr.aws/docker/library docker.io/library")
 #   CRANE           crane binary (default crane)
@@ -35,7 +35,7 @@ set -uo pipefail
 LIST="${1}"
 [[ -f "${LIST}" ]] || { printf '%s: not found\n' "${LIST}" >&2; exit 2; }
 
-MIRROR_DEST="${MIRROR_DEST:-ghcr.io/netresearch/ci-mirror}"
+MIRROR_DEST="${MIRROR_DEST:-ghcr.io/lufox-digital/ci-mirror}"
 MIRROR_SOURCES="${MIRROR_SOURCES:-public.ecr.aws/docker/library docker.io/library}"
 CRANE="${CRANE:-crane}"
 

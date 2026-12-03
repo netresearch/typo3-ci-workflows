@@ -79,7 +79,7 @@ on:
         # failed runs before any test started (toomanyrequests).
         description: Database Docker image (default mode only)
         type: string
-        default: 'ghcr.io/netresearch/ci-mirror/mariadb:11.4'
+        default: 'ghcr.io/lufox-digital/ci-mirror/mariadb:11.4'
       php-extensions:
         description: PHP extensions to install
         type: string
@@ -162,7 +162,7 @@ on:
 #
 #   jobs:
 #     preflight:
-#       uses: netresearch/typo3-ci-workflows/.github/workflows/e2e.yml@main
+#       uses: lufox-digital/typo3-ci-workflows/.github/workflows/e2e.yml@main
 #       permissions:
 #         contents: read
 permissions: {}

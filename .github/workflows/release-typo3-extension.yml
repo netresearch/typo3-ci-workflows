@@ -129,7 +129,7 @@ on:
 #
 #   jobs:
 #     build-and-sign:
-#       uses: netresearch/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main
+#       uses: lufox-digital/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main
 #       permissions:
 #         attestations: write
 #         contents: write
@@ -712,7 +712,7 @@ jobs:
     # with `startup_failure` and zero materialised jobs.
     permissions:
       contents: read
-    uses: netresearch/typo3-ci-workflows/.github/workflows/publish-to-ter.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/publish-to-ter.yml@main
     with:
       # The built commit, not the tag name: a tag moved after the build would
       # otherwise put a different revision on TER than on GitHub.
@@ -737,7 +737,7 @@ jobs:
     # polls the Packagist API until the new version is visible.
     permissions:
       contents: read
-    uses: netresearch/typo3-ci-workflows/.github/workflows/publish-to-packagist.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/publish-to-packagist.yml@main
     with:
       package-name: ${{ inputs.package-name }}
       version: ${{ needs.build-and-sign.outputs.version }}
@@ -751,7 +751,7 @@ jobs:
     if: ${{ !inputs.skip-docs }}
     permissions:
       contents: read
-    uses: netresearch/typo3-ci-workflows/.github/workflows/publish-to-docs.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/publish-to-docs.yml@main
     with:
       package-name: ${{ inputs.package-name }}
 

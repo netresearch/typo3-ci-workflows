@@ -29,9 +29,9 @@ TYPO3_LINE = "^14.3"
 ROWS = [
     {"php": "8.5", "typo3": TYPO3_LINE, "db": engine, "image": image}
     for engine, image in (
-        ("mariadb", "ghcr.io/netresearch/ci-mirror/mariadb:10.11"),
-        ("mysql", "ghcr.io/netresearch/ci-mirror/mysql:8.0"),
-        ("postgres", "ghcr.io/netresearch/ci-mirror/postgres:16-alpine"),
+        ("mariadb", "ghcr.io/lufox-digital/ci-mirror/mariadb:10.11"),
+        ("mysql", "ghcr.io/lufox-digital/ci-mirror/mysql:8.0"),
+        ("postgres", "ghcr.io/lufox-digital/ci-mirror/postgres:16-alpine"),
     )
 ]
 

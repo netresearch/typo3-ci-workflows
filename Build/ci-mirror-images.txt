@@ -1,5 +1,5 @@
 # Images that .github/workflows/ci-mirror.yml copies to
-# ghcr.io/netresearch/ci-mirror/<name>:<tag>, one <name>:<tag> per line.
+# ghcr.io/lufox-digital/ci-mirror/<name>:<tag>, one <name>:<tag> per line.
 #
 # This list is derived from the code: Build/Scripts/check-ci-mirror-list.sh
 # compares it with the db-image defaults of ci.yml and e2e.yml, the

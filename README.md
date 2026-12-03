@@ -18,7 +18,7 @@ on:
 permissions: {}
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main
     permissions:
       contents: read
 ```
@@ -35,7 +35,7 @@ on:
 permissions: {}
 jobs:
   security:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/security.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/security.yml@main
     permissions:
       contents: read
       security-events: write
@@ -52,7 +52,7 @@ on:
 permissions: {}
 jobs:
   codeql:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/codeql.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/codeql.yml@main
     permissions:
       contents: read
       security-events: write
@@ -67,7 +67,7 @@ on:
 permissions: {}
 jobs:
   auto-merge:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/auto-merge-deps.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/auto-merge-deps.yml@main
     permissions:
       contents: write
       pull-requests: write
@@ -103,11 +103,11 @@ Triggers automatic documentation rendering and publishing on [docs.typo3.org](ht
 
 ```bash
 # Add both webhooks to a repo
-gh api repos/netresearch/REPO/hooks --method POST \
+gh api repos/lufox-digital/REPO/hooks --method POST \
   -f name=web -f "config[url]=https://packagist.org/api/github" \
   -f "config[content_type]=json" --raw-field "events[]=push" -f active=true
 
-gh api repos/netresearch/REPO/hooks --method POST \
+gh api repos/lufox-digital/REPO/hooks --method POST \
   -f name=web -f "config[url]=https://docs-hook.typo3.org" \
   -f "config[content_type]=json" --raw-field "events[]=push" -f active=true
 ```
@@ -155,7 +155,7 @@ gh api repos/netresearch/REPO/hooks --method POST \
 
 ### CI image mirror
 
-[`ci-mirror.yml`](.github/workflows/ci-mirror.yml) is not a reusable workflow. It runs in this repository every Monday and on `workflow_dispatch`, and copies the database images the shared workflows and `runTests.sh` use to `ghcr.io/netresearch/ci-mirror/<name>:<tag>`, for `linux/amd64` and `linux/arm64`. The source is ECR Public (`public.ecr.aws/docker/library/`), with Docker Hub as fallback per image; both are pulled anonymously. After each copy the job compares both platform manifest digests with the source and fails on a difference.
+[`ci-mirror.yml`](.github/workflows/ci-mirror.yml) is not a reusable workflow. It runs in this repository every Monday and on `workflow_dispatch`, and copies the database images the shared workflows and `runTests.sh` use to `ghcr.io/lufox-digital/ci-mirror/<name>:<tag>`, for `linux/amd64` and `linux/arm64`. The source is ECR Public (`public.ecr.aws/docker/library/`), with Docker Hub as fallback per image; both are pulled anonymously. After each copy the job compares both platform manifest digests with the source and fails on a difference.
 
 The images are listed in [`Build/ci-mirror-images.txt`](Build/ci-mirror-images.txt): `mariadb` 10.11, 11.4, 11.8, 12.3; `mysql` 8.0, 8.4, 9.0, 9.6; `postgres` 12 to 17 (`-alpine`); `alpine:3.20`. Self-CI fails when the list misses a tag the code can request, or holds one nothing requests.
 
@@ -172,7 +172,7 @@ The main CI workflow. Runs PHP lint, code style, PHPStan, Rector, and unit/funct
 ```yaml
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main
     permissions:
       contents: read
 ```
@@ -182,7 +182,7 @@ jobs:
 ```yaml
 jobs:
   ci:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main
     permissions:
       contents: read
     with:
@@ -191,7 +191,7 @@ jobs:
       matrix-exclude: '[{"php":"8.2","typo3":"^14.0"}]'
       run-functional-tests: true
       functional-test-db: mariadb
-      db-image: 'ghcr.io/netresearch/ci-mirror/mariadb:11.4'
+      db-image: 'ghcr.io/lufox-digital/ci-mirror/mariadb:11.4'
       upload-coverage: true
       remove-dev-deps: '[{"dep":"saschaegerer/phpstan-typo3","only-for":"^12|^13"}]'
     secrets:
@@ -222,7 +222,7 @@ jobs:
 | `run-acceptance-tests` | boolean | `false` | Run PHPUnit acceptance tests |
 | `functional-test-db` | string | `sqlite` | Database: `sqlite`, `mysql`, `mariadb`, `postgres` |
 | `functional-db-matrix` | string | `'[]'` | Additional explicit server functional cells `{php,typo3,db,image}`, up to 256 unique rows. Nonempty requires enabled functional tests with a SQLite primary. Empty preserves the original matrix. |
-| `db-image` | string | `ghcr.io/netresearch/ci-mirror/mysql:9.6` | Docker image for database service. The default comes from our [mirror](#ci-image-mirror) of the Docker official images on GHCR. A bare name such as `mariadb:11.4` pulls anonymously from Docker Hub, whose pull limit can fail the job before a test runs |
+| `db-image` | string | `ghcr.io/lufox-digital/ci-mirror/mysql:9.6` | Docker image for database service. The default comes from our [mirror](#ci-image-mirror) of the Docker official images on GHCR. A bare name such as `mariadb:11.4` pulls anonymously from Docker Hub, whose pull limit can fail the job before a test runs |
 | `upload-coverage` | boolean | `false` | Upload coverage to Codecov, under the flags `unit`, `functional` and `acceptance`. Custom `*-test-command` overrides run unchanged and must write `coverage-unit.xml` / `coverage-functional.xml` / `coverage-acceptance.xml` themselves — the upload uses `fail_ci_if_error: false`, so a missing report passes silently. |
 | `functional-coverage-php-versions` | string | `''` | Compact mode only: JSON array of retained PHP versions that collect functional coverage across their TYPO3 cells. Empty inherits `upload-coverage`; `[]` disables functional coverage while the full suite still runs. A nonempty array requires `upload-coverage: true`. Unit coverage is unchanged. |
 | `upload-test-results` | boolean | `false` | Upload per-test JUnit reports to [Codecov Test Analytics](https://docs.codecov.com/docs/test-analytics) (flaky-test detection, per-test durations). Custom `*-test-command` overrides must emit `junit-unit.xml` / `junit-functional.xml` themselves. |
@@ -294,9 +294,9 @@ An enabled SQLite primary can add server functional cells to the same CI call:
       run-functional-tests: true
       functional-test-db: sqlite
       functional-db-matrix: >-
-        [{"php":"8.5","typo3":"^14.3","db":"mariadb","image":"ghcr.io/netresearch/ci-mirror/mariadb:10.11"},
-         {"php":"8.5","typo3":"^14.3","db":"mysql","image":"ghcr.io/netresearch/ci-mirror/mysql:8.0"},
-         {"php":"8.5","typo3":"^14.3","db":"postgres","image":"ghcr.io/netresearch/ci-mirror/postgres:16-alpine"}]
+        [{"php":"8.5","typo3":"^14.3","db":"mariadb","image":"ghcr.io/lufox-digital/ci-mirror/mariadb:10.11"},
+         {"php":"8.5","typo3":"^14.3","db":"mysql","image":"ghcr.io/lufox-digital/ci-mirror/mysql:8.0"},
+         {"php":"8.5","typo3":"^14.3","db":"postgres","image":"ghcr.io/lufox-digital/ci-mirror/postgres:16-alpine"}]
 ```
 
 Rows specify complete cells and create no PHP/TYPO3 cross product. They run in
@@ -436,7 +436,7 @@ Coverage, mutation testing, fuzz testing, and JavaScript testing. Each suite is 
 ```yaml
 jobs:
   extended:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/extended-testing.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/extended-testing.yml@main
     permissions:
       contents: read
     secrets:
@@ -449,7 +449,7 @@ jobs:
 ```yaml
 jobs:
   extended:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/extended-testing.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/extended-testing.yml@main
     permissions:
       contents: read
     with:
@@ -521,7 +521,7 @@ Playwright browser tests against a running TYPO3 instance with database.
 ```yaml
 jobs:
   e2e:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/e2e.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/e2e.yml@main
     permissions:
       contents: read
 ```
@@ -531,12 +531,12 @@ jobs:
 ```yaml
 jobs:
   e2e:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/e2e.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/e2e.yml@main
     permissions:
       contents: read
     with:
       php-version: '8.5'
-      db-image: 'ghcr.io/netresearch/ci-mirror/mariadb:11.4'
+      db-image: 'ghcr.io/lufox-digital/ci-mirror/mariadb:11.4'
       test-command: 'npm run test:e2e -- --project=chromium'
 ```
 
@@ -553,7 +553,7 @@ jobs:
 | `php-server-workers` | string | `'1'` | Worker processes for the built-in `php -S` server. Raise to at least the Playwright worker count before setting `workers > 1`, or the suite serialises at the web server. |
 | `skip-paths` | string | `''` | Newline-separated globs. On `pull_request` only, skip the whole workflow when **every** changed file matches. See [Path gating](#path-gating). |
 | `test-command` | string | `npm run test:e2e` | E2E test command |
-| `db-image` | string | `ghcr.io/netresearch/ci-mirror/mariadb:11.4` | Database Docker image. The default comes from our [mirror](#ci-image-mirror) of the Docker official images on GHCR. A bare name such as `mariadb:11.4` pulls anonymously from Docker Hub, whose pull limit can fail the job before a test runs |
+| `db-image` | string | `ghcr.io/lufox-digital/ci-mirror/mariadb:11.4` | Database Docker image. The default comes from our [mirror](#ci-image-mirror) of the Docker official images on GHCR. A bare name such as `mariadb:11.4` pulls anonymously from Docker Hub, whose pull limit can fail the job before a test runs |
 | `php-extensions` | string | `mysqli, pdo_mysql, gd, intl, curl, zip` | PHP extensions to install |
 | `timeout-minutes` | number | `30` | Job timeout in minutes |
 | `artifact-path` | string | `Tests/E2E/Playwright/reports/` | Path to Playwright reports |
@@ -572,7 +572,7 @@ Many TYPO3 extensions need to be tested against several "extension neighborhoods
 ```yaml
 jobs:
   e2e:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/e2e.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/e2e.yml@main
     permissions:
       contents: read
     with:
@@ -611,7 +611,7 @@ To move a pin, Renovate opens a pull request and does not merge it. Run `Build/S
 ```yaml
 jobs:
   security:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/security.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/security.yml@main
     permissions:
       contents: read
       security-events: write
@@ -637,7 +637,7 @@ GitHub CodeQL security scanning.
 ```yaml
 jobs:
   codeql:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/codeql.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/codeql.yml@main
     permissions:
       contents: read
       security-events: write
@@ -661,7 +661,7 @@ Dependency vulnerability review on pull requests.
 ```yaml
 jobs:
   dependency-review:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/dependency-review.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/dependency-review.yml@main
     permissions:
       contents: read
       pull-requests: write
@@ -684,7 +684,7 @@ PHP dependency license audit. Fails when forbidden licenses are found.
 ```yaml
 jobs:
   license-check:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/license-check.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/license-check.yml@main
     permissions:
       contents: read
 ```
@@ -707,7 +707,7 @@ OpenSSF Scorecard analysis. No inputs.
 ```yaml
 jobs:
   scorecard:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/scorecard.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/scorecard.yml@main
     permissions:
       contents: read
       security-events: write
@@ -726,7 +726,7 @@ Enterprise release pipeline: git archive, SBOM generation (SPDX + CycloneDX), SH
 ```yaml
 jobs:
   release:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/release.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/release.yml@main
     permissions:
       contents: write
       id-token: write
@@ -784,7 +784,7 @@ It is a separate reusable rather than an input of `release-typo3-extension.yml` 
 ```yaml
 jobs:
   gate:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/release-gate.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/release-gate.yml@main
     permissions:
       actions: read
       contents: read
@@ -793,7 +793,7 @@ jobs:
 
   release:
     needs: gate
-    uses: netresearch/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main
     permissions:
       attestations: write
       contents: write
@@ -959,7 +959,7 @@ permissions: {}
 
 jobs:
   translations:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/crowdin-translations.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/crowdin-translations.yml@main
     permissions:
       contents: read
     secrets:
@@ -1007,7 +1007,7 @@ The TER upload comment is the `CHANGELOG.md` section of the released version at 
 ```yaml
 jobs:
   publish:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/publish-to-ter.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/publish-to-ter.yml@main
     permissions:
       contents: read
     secrets:
@@ -1059,7 +1059,7 @@ Automatically approves and merges Dependabot/Renovate PRs. Auto-detects the repo
 ```yaml
 jobs:
   auto-merge:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/auto-merge-deps.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/auto-merge-deps.yml@main
     permissions:
       contents: write
       pull-requests: write
@@ -1078,7 +1078,7 @@ PR size check and auto-approve for solo maintainer projects. Skips draft PRs.
 ```yaml
 jobs:
   pr-quality:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/pr-quality.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/pr-quality.yml@main
     permissions:
       contents: read
       pull-requests: write
@@ -1103,7 +1103,7 @@ Automatic PR labeling based on file paths.
 ```yaml
 jobs:
   labeler:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/labeler.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/labeler.yml@main
     permissions:
       contents: read
       pull-requests: write
@@ -1126,7 +1126,7 @@ Mark and close stale issues and PRs.
 ```yaml
 jobs:
   stale:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/stale.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/stale.yml@main
     permissions:
       issues: write
       pull-requests: write
@@ -1157,7 +1157,7 @@ Lock old inactive issues and PRs.
 ```yaml
 jobs:
   lock:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/lock.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/lock.yml@main
     permissions:
       issues: write
       pull-requests: write
@@ -1184,7 +1184,7 @@ Greet first-time contributors on issues and PRs.
 ```yaml
 jobs:
   greetings:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/greetings.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/greetings.yml@main
     permissions:
       issues: write
       pull-requests: write
@@ -1208,7 +1208,7 @@ Render and verify TYPO3 documentation.
 ```yaml
 jobs:
   docs:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/docs.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/docs.yml@main
     permissions:
       contents: read
 ```
@@ -1233,7 +1233,7 @@ Standalone fuzz tests and mutation testing with Infection (for repos not using `
 ```yaml
 jobs:
   fuzz:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/fuzz.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/fuzz.yml@main
     permissions:
       contents: read
     with:
@@ -1779,11 +1779,11 @@ Verify a downloaded archive:
 
 ```bash
 gh attestation verify typo3-ci-workflows-v1.8.3.tar.gz \
-  --repo netresearch/typo3-ci-workflows
+  --repo lufox-digital/typo3-ci-workflows
 
 cosign verify-blob \
   --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/typo3-ci-workflows/\.github/workflows/self-release\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/typo3-ci-workflows/\.github/workflows/self-release\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   SHA256SUMS.txt
 

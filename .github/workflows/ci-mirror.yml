@@ -1,7 +1,7 @@
 name: CI image mirror
 
 # Copies the database and helper images the shared workflows and runTests.sh
-# use to ghcr.io/netresearch/ci-mirror/<name>:<tag>, so that CI jobs pull
+# use to ghcr.io/lufox-digital/ci-mirror/<name>:<tag>, so that CI jobs pull
 # from a registry without a third-party anonymous quota. Both public sources
 # throttle shared runner IPs: Docker Hub by pull count, ECR Public by a data
 # quota (`toomanyrequests: Data limit exceeded`, t3x-nr-llm, 2026-10-18).
@@ -28,7 +28,7 @@ concurrency:
 jobs:
   mirror:
     name: Mirror images to GHCR
-    if: github.repository == 'netresearch/typo3-ci-workflows'
+    if: github.repository == 'lufox-digital/typo3-ci-workflows'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
