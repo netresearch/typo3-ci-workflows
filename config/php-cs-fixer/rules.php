@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Shared PHP-CS-Fixer rules for Netresearch TYPO3 extensions.
+ * Shared PHP-CS-Fixer rules for Lufox TYPO3 extensions.
  *
  * Recommended: Use the config.php factory instead of importing rules directly:
  *
@@ -13,7 +13,7 @@
  *   $sharedRules = require __DIR__ . '/../.Build/vendor/netresearch/typo3-ci-workflows/config/php-cs-fixer/rules.php';
  *
  *   $header = <<<EOF
- *   Copyright (c) 2025-2026 Netresearch DTT GmbH
+ *   Copyright (c) 2025-2026 Lufox Digital GmbH
  *   SPDX-License-Identifier: AGPL-3.0-or-later
  *   EOF;
  *

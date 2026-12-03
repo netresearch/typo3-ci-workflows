@@ -760,7 +760,7 @@ jobs:
               # Skip local references (./)
               [[ "$ref" == ./* ]] && continue
 
-              # Skip first-party Netresearch reusable workflows: by policy
+              # Skip first-party Lufox reusable workflows: by policy
               # they track @main and are never SHA-pinned (third-party
               # actions still require a full SHA pin below).
               [[ "$ref" == netresearch/* ]] && continue
