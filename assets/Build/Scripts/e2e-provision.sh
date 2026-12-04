@@ -306,7 +306,7 @@ TYPOSCRIPT_EOF
         --network-alias mariadb-e2e \
         -e MYSQL_ROOT_PASSWORD=root \
         -e MYSQL_DATABASE=e2e_test \
-        "${E2E_MARIADB_IMAGE:-ghcr.io/lufox-digital/ci-mirror/mariadb:10.11}" \
+        "${E2E_MARIADB_IMAGE:-ghcr.io/netresearch/ci-mirror/mariadb:10.11}" \
         --character-set-server=utf8mb4 \
         --collation-server=utf8mb4_unicode_ci >/dev/null || {
             echo "e2e: MariaDB container did not start." >&2

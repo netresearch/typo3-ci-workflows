@@ -172,7 +172,7 @@ on:
         # Docker Hub (pull count) and ECR Public (data quota).
         description: Docker image for database service
         type: string
-        default: 'ghcr.io/lufox-digital/ci-mirror/mysql:9.6'
+        default: 'ghcr.io/netresearch/ci-mirror/mysql:9.6'
 
       # Coverage
       upload-coverage:

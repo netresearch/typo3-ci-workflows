@@ -10,7 +10,7 @@
 #   - runTests.sh: the version allow-list of each `-d mariadb|mysql|postgres`
 #     case branch (postgres tags carry `-alpine`) and the IMAGE_ALPINE tag
 #
-# A default must point at the mirror, ghcr.io/lufox-digital/ci-mirror/. Anything
+# A default must point at the mirror, ghcr.io/netresearch/ci-mirror/. Anything
 # else is reported: a default moved back to a throttled source, or one the
 # check did not parse.
 #
@@ -34,9 +34,9 @@ REQUIRED=()
 strip_prefix() {
     local ref="${2}"
     case "${ref}" in
-        ghcr.io/lufox-digital/ci-mirror/*) REQUIRED+=("${ref#ghcr.io/lufox-digital/ci-mirror/}") ;;
+        ghcr.io/netresearch/ci-mirror/*) REQUIRED+=("${ref#ghcr.io/netresearch/ci-mirror/}") ;;
         *)
-            printf '::error::%s: default %s does not point at ghcr.io/lufox-digital/ci-mirror/\n' "${1}" "${ref:-<empty>}"
+            printf '::error::%s: default %s does not point at ghcr.io/netresearch/ci-mirror/\n' "${1}" "${ref:-<empty>}"
             FAILED=1
             ;;
     esac
