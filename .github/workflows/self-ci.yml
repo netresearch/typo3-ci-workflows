@@ -763,7 +763,7 @@ jobs:
               # Skip first-party Lufox reusable workflows: by policy
               # they track @main and are never SHA-pinned (third-party
               # actions still require a full SHA pin below).
-              [[ "$ref" == netresearch/* ]] && continue
+              [[ "$ref" == lufox-digital/* ]] && continue
 
               # Skip docker:// references pinned by digest (@sha256:...)
               [[ "$ref" == docker://*@sha256:* ]] && continue
@@ -790,4 +790,4 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: netresearch/.github/.github/workflows/zizmor.yml@main
+    uses: lufox-digital/.github/.github/workflows/zizmor.yml@main

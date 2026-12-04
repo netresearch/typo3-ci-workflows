@@ -47,7 +47,7 @@ on:
 #
 #   jobs:
 #     release:
-#       uses: netresearch/typo3-ci-workflows/.github/workflows/release.yml@main
+#       uses: lufox-digital/typo3-ci-workflows/.github/workflows/release.yml@main
 #       permissions:
 #         attestations: write
 #         contents: write

@@ -33,7 +33,7 @@ name: Release gate
 #
 #   jobs:
 #     gate:
-#       uses: netresearch/typo3-ci-workflows/.github/workflows/release-gate.yml@main
+#       uses: lufox-digital/typo3-ci-workflows/.github/workflows/release-gate.yml@main
 #       permissions:
 #         actions: read
 #         contents: read
@@ -41,7 +41,7 @@ name: Release gate
 #         required-workflows: 'ci.yml release-evidence.yml'
 #     release:
 #       needs: gate
-#       uses: netresearch/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main
+#       uses: lufox-digital/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main
 #       ...
 #
 # Every named workflow must actually run for the released commit — for a tag
