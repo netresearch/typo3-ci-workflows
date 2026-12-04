@@ -788,7 +788,7 @@ mkdir -p ${WEB_DIR}/typo3temp/var/tests
 # It holds exactly the versions the -i checks above accept. DBMS_VERSION_EXACT=1
 # lets MariaDB ask for any other version, which the copy does not have; that
 # one case pulls from ECR Public, the copy's source.
-MIRROR_IMAGE_PREFIX="ghcr.io/lufox-digital/ci-mirror/"
+MIRROR_IMAGE_PREFIX="ghcr.io/netresearch/ci-mirror/"
 LIBRARY_IMAGE_PREFIX="public.ecr.aws/docker/library/"
 TYPO3_IMAGE_PREFIX="ghcr.io/typo3/"
 CONTAINER_INTERACTIVE="-it --init"
