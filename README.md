@@ -97,7 +97,7 @@ Auto-updates the Composer package on Packagist whenever you push.
 | SSL verification | Enabled |
 | Events | Just the push event |
 
-Triggers automatic documentation rendering and publishing on [docs.typo3.org](https://docs.typo3.org). First-time builds require manual approval by the TYPO3 Documentation Team (1-3 business days). See the [typo3-docs skill](https://github.com/netresearch/typo3-docs-skill) for the full deployment guide.
+Triggers automatic documentation rendering and publishing on [docs.typo3.org](https://docs.typo3.org). First-time builds require manual approval by the TYPO3 Documentation Team (1-3 business days). See the [typo3-docs skill](https://github.com/lufox-digital/typo3-docs-skill) for the full deployment guide.
 
 ### CLI setup
 
@@ -1747,7 +1747,7 @@ secrets: inherit
 ```
 
 Using `secrets: inherit` is a supply chain risk. If any third-party action in the
-workflow chain is compromised (cf. [netresearch/ofelia#535](https://github.com/netresearch/ofelia/issues/535)),
+workflow chain is compromised (cf. [lufox-digital/ofelia#535](https://github.com/lufox-digital/ofelia/issues/535)),
 the attacker gains access to every secret the calling workflow can access. Passing
 secrets explicitly limits the blast radius to only what the workflow actually needs.
 See the [GitHub documentation on passing secrets](https://docs.github.com/en/actions/using-workflows/reusing-workflows#passing-secrets-to-a-reusable-workflow).
