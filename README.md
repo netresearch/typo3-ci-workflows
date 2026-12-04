@@ -1783,7 +1783,7 @@ gh attestation verify typo3-ci-workflows-v1.8.3.tar.gz \
 
 cosign verify-blob \
   --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/typo3-ci-workflows/\.github/workflows/self-release\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/typo3-ci-workflows/\.github/workflows/self-release\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   SHA256SUMS.txt
 
