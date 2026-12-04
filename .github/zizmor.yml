@@ -8,7 +8,7 @@ rules:
       policies:
         # First-party reusable workflows track @main by policy and are
         # never SHA-pinned, so fixes propagate to all consumers.
-        "netresearch/*": ref-pin
+        "lufox-digital/*": ref-pin
         # Everything else must be pinned to a full commit SHA.
         "*": hash-pin
 
