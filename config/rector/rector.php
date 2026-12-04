@@ -67,6 +67,7 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
@@ -205,5 +206,11 @@ return static function (RectorConfig $rectorConfig, string $projectRoot = '', ar
         // $foo`, and passing it where a Foo is expected no longer type-checks.
         // Only an intersection type (Foo&MockObject) is left alone.
         TypedPropertyFromCreateMockAssignRector::class,
+
+        // Rewrites the TYPO3 file guard `defined('TYPO3') || exit;` at the
+        // top of ext_*.php and Configuration/ files into an if-block. The
+        // one-line guard is the TYPO3 convention; Rector 2.9.3 reports it in
+        // every extension that uses it, which turns their Rector job red.
+        InlineIfToExplicitIfRector::class,
     ]);
 };
