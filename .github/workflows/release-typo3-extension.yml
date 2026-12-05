@@ -263,6 +263,20 @@ jobs:
           fi
           exit "$STATUS"
 
+      - name: Validate composer.json
+        # Packagist reads a branch's composer.json again whenever the branch
+        # head moves, and drops the branch when Composer 2 rejects the file,
+        # for example a replace entry without a vendor name. The tag of the
+        # same commit is still listed, so verify-packagist passes. This step
+        # fails the release before it exists. The flags skip the publish and
+        # lock checks, and warnings do not fail the step.
+        run: |
+          if [[ ! -f composer.json ]]; then
+            echo "No composer.json -- nothing to validate"
+            exit 0
+          fi
+          composer validate --no-check-publish --no-check-lock
+
       - name: Generate release notes
         id: notes
         # Phase 1: one line per merge commit on main (PR title with #N). Avoids
