@@ -62,14 +62,24 @@ foreach ([12, 13, 14] as $typo3) {
 }
 
 // The rules themselves, configured with the classes under test.
+// ssch/typo3-rector 3.18.0 ships its own value objects and its rules accept
+// only those; up to 3.17 the rules take Rector's classes, which
+// config/rector/removed-classes.php declares where Rector 2.9 removed them.
+// Each rule gets the class the installed version expects.
 $out = $rector($load . <<<'PHP'
     return static function (\Rector\Config\RectorConfig $c) use ($configure): void {
         $configure($c, __DIR__);
+        $methodCallToStaticCall = class_exists(\Ssch\TYPO3Rector\Transform\ValueObject\MethodCallToStaticCall::class)
+            ? \Ssch\TYPO3Rector\Transform\ValueObject\MethodCallToStaticCall::class
+            : \Rector\Transform\ValueObject\MethodCallToStaticCall::class;
+        $renameStaticMethod = class_exists(\Ssch\TYPO3Rector\Renaming\ValueObject\RenameStaticMethod::class)
+            ? \Ssch\TYPO3Rector\Renaming\ValueObject\RenameStaticMethod::class
+            : \Rector\Renaming\ValueObject\RenameStaticMethod::class;
         $c->ruleWithConfiguration(\Ssch\TYPO3Rector\General\Transform\MethodCallToStaticCallRector::class, [
-            new \Rector\Transform\ValueObject\MethodCallToStaticCall('Vendor\Old\MethodOwner', 'oldMethod', 'Vendor\New\MethodOwner', 'newMethod'),
+            new $methodCallToStaticCall('Vendor\Old\MethodOwner', 'oldMethod', 'Vendor\New\MethodOwner', 'newMethod'),
         ]);
         $c->ruleWithConfiguration(\Ssch\TYPO3Rector\General\Renaming\RenameStaticMethodRector::class, [
-            new \Rector\Renaming\ValueObject\RenameStaticMethod('Vendor\Old\StaticOwner', 'oldStatic', 'Vendor\New\StaticOwner', 'newStatic'),
+            new $renameStaticMethod('Vendor\Old\StaticOwner', 'oldStatic', 'Vendor\New\StaticOwner', 'newStatic'),
         ]);
     };
     PHP, 'rules');
